@@ -6,6 +6,8 @@ const baseURL = 'https://todo-app-express-backend-rtbt.onrender.com';
 export interface TaskItem {
   _id: string;
   text: string;
+  dueDate?: string;
+  completed?: boolean;
 }
 
 export const getAllTasks = (setTasks: React.Dispatch<React.SetStateAction<TaskItem[]>>) => {
@@ -17,10 +19,12 @@ export const getAllTasks = (setTasks: React.Dispatch<React.SetStateAction<TaskIt
 export const addTask = (
   text: string,
   setText: React.Dispatch<React.SetStateAction<string>>,
-  setTasks: React.Dispatch<React.SetStateAction<TaskItem[]>>
+  setTasks: React.Dispatch<React.SetStateAction<TaskItem[]>>,
+  dueDate?: string,
+  completed?: boolean,
 ) => {
   axios
-    .post(`${baseURL}/save`, { text })
+    .post(`${baseURL}/save`, { text, dueDate, completed })
     .then(() => {
       setText('');
       getAllTasks(setTasks);
@@ -33,10 +37,12 @@ export const updateTask = (
   text: string,
   setTasks: React.Dispatch<React.SetStateAction<TaskItem[]>>,
   setText: React.Dispatch<React.SetStateAction<string>>,
-  setIsUpdating: React.Dispatch<React.SetStateAction<boolean>>
+  setIsUpdating: React.Dispatch<React.SetStateAction<boolean>>,
+  dueDate?: string,
+  completed?: boolean,
 ) => {
   axios
-    .post(`${baseURL}/update`, { _id: taskId, text })
+    .post(`${baseURL}/update`, { _id: taskId, text, dueDate, completed })
     .then(() => {
       setText('');
       setIsUpdating(false);
@@ -47,7 +53,7 @@ export const updateTask = (
 
 export const deleteTask = (
   _id: string,
-  setTasks: React.Dispatch<React.SetStateAction<TaskItem[]>>
+  setTasks: React.Dispatch<React.SetStateAction<TaskItem[]>>,
 ) => {
   axios
     .post(`${baseURL}/delete`, { _id })
